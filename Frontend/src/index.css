@@ -1,2 +1,11 @@
 @import "tailwindcss";
 
+/* Global design tokens and utility tweaks */
+:root {
+  color-scheme: light;
+}
+
+/* Smooth baseline for page transitions */
+.page-enter {
+  animation: fade 300ms ease-out;
+}

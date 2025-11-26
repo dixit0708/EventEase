@@ -1,16 +1,17 @@
 import axios from "axios";
 
-// Adjust if your backend runs on a different port
+/**
+ * API client:
+ * - Update baseURL for production
+ * - Interceptors ready for auth token injection
+ */
 export const api = axios.create({
   baseURL: "http://localhost:5000/api",
-  headers: { "Content-Type": "application/json" },
+  headers: { "Content-Type": "application/json" }
 });
 
-// Optional: simple interceptor for error logging
-api.interceptors.response.use(
-  (res) => res,
-  (err) => {
-    console.error("API Error:", err?.response?.data || err.message);
-    return Promise.reject(err);
-  }
-);
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("ee_token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});

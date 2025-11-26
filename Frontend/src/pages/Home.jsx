@@ -1,54 +1,54 @@
-import { useEffect, useState } from "react";
-import { api } from "../lib/axios";
-import EventCard from "../components/EventCard";
-import SkeletonCard from "../components/SkeletonCard";
+import { Link } from "react-router-dom";
+import Button from "../components/Button";
 
+/**
+ * Home:
+ * - Hero with background image and call-to-action
+ * - Place images in /public/images (e.g., concert-bg.jpg)
+ */
 export default function Home() {
-  const [events, setEvents] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [err, setErr] = useState("");
-
-  useEffect(() => {
-    let mounted = true;
-    setLoading(true);
-
-    api.get("/events")
-      .then((res) => {
-        if (mounted) setEvents(res.data || []);
-      })
-      .catch((e) => setErr(e?.response?.data?.message || "Failed to load events"))
-      .finally(() => mounted && setLoading(false));
-
-    return () => { mounted = false; };
-  }, []);
-
   return (
-    <div className="max-w-6xl mx-auto px-4 py-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900">Upcoming Events</h2>
-        <div className="flex gap-2">
-          <button className="px-3 py-2 border rounded hover:bg-gray-50">Filters</button>
-          <button className="px-3 py-2 border rounded hover:bg-gray-50">Sort</button>
+    <div>
+      <section
+        className="relative h-[52vh] bg-cover bg-center flex items-center justify-center"
+        style={{ backgroundImage: "url('/images/concert-bg.jpg')" }}
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative text-center max-w-2xl px-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white">
+            Discover & Book Amazing Events
+          </h1>
+          <p className="mt-3 text-blue-100">
+            Music festivals, tech conferences, food fairs — find it all in one place.
+          </p>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link to="/events">
+              <Button variant="primary">Browse Events</Button>
+            </Link>
+            <Link to="/signup">
+              <Button variant="secondary">Join Now</Button>
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {err && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded">
-          {err}
-        </div>
-      )}
-
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {loading
-          ? Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
-          : events.length > 0
-            ? events.map((ev) => <EventCard key={ev._id} event={ev} />)
-            : (
-              <div className="col-span-full text-center text-gray-600">
-                No events found. Check back later!
-              </div>
-            )}
-      </div>
+      <section className="max-w-7xl mx-auto px-4 py-10">
+        <h2 className="text-2xl font-bold text-gray-900">Why EventEase?</h2>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <li className="bg-white rounded-xl shadow-soft p-5">
+            <h3 className="font-semibold">Fast Booking</h3>
+            <p className="text-gray-600 mt-1">Reserve tickets in seconds with a clean flow.</p>
+          </li>
+          <li className="bg-white rounded-xl shadow-soft p-5">
+            <h3 className="font-semibold">Curated Listings</h3>
+            <p className="text-gray-600 mt-1">Handpicked events across categories and cities.</p>
+          </li>
+          <li className="bg-white rounded-xl shadow-soft p-5">
+            <h3 className="font-semibold">Modern UI</h3>
+            <p className="text-gray-600 mt-1">Tailwind + Framer Motion for delightful interactions.</p>
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }
